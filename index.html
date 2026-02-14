@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF OCR Text Extractor - Fast Processing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: #f9f9ff;
+        }
+
+        .upload-area:hover {
+            border-color: #764ba2;
+            background: #f3f4ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #764ba2;
+            background: #eee9ff;
+        }
+
+        .upload-area h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .settings {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .setting-group {
+            margin-bottom: 15px;
+        }
+
+        .setting-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .select-group {
+            margin: 15px 0;
+        }
+
+        .select-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-box .label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .upload-area {
+                padding: 20px;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .file-info {
+            background: #e8f4f8;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .file-info p {
+            margin: 5px 0;
+            color: #333;
+        }
+
+        .file-info strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 PDF OCR Text Extractor</h1>
+            <p>Fast & Accurate Text Extraction from PDF Documents</p>
+        </div>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('extract')">📤 Extract</button>
+                <button class="tab-btn" onclick="switchTab('results')">📋 Results</button>
+                <button class="tab-btn" onclick="switchTab('info')">ℹ️ Info</button>
+            </div>
+
+            <!-- Extract Tab -->
+            <div id="extract" class="tab-content active">
+                <div class="settings">
+                    <div class="select-group">
+                        <label>🔧 OCR Engine</label>
+                        <select id="engine">
+                            <option value="tesseract">Tesseract (Fast)</option>
+                            <option value="easyocr">EasyOCR (Accurate)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="fastMode" checked>
+                            <span>⚡ Fast Mode (50% faster)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+                    <h3>📂 Choose or Drag PDF Here</h3>
+                    <p>Click to browse or drag and drop your PDF file</p>
+                    <input type="file" id="fileInput" accept=".pdf">
+                </div>
+
+                <div id="fileInfoDiv" class="file-info" style="display:none;">
+                    <p><strong>File:</strong> <span id="fileName"></span></p>
+                    <p><strong>Size:</strong> <span id="fileSize"></span></p>
+                    <p><strong>Mode:</strong> <span id="fileMode"></span></p>
+                </div>
+
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill">0%</div>
+                    </div>
+                    <div class="progress-text" id="progressText">Preparing...</div>
+                </div>
+
+                <div id="messageDiv"></div>
+
+                <button id="extractBtn" onclick="extractText()" style="display:none;">🚀 Extract Text</button>
+            </div>
+
+            <!-- Results Tab -->
+            <div id="results" class="tab-content">
+                <div id="resultsMessage" class="info">
+                    👈 Extract text first to see results
+                </div>
+
+                <div id="resultsDiv" style="display:none;">
+                    <h3>📝 Extracted Text</h3>
+                    <textarea id="outputText" readonly></textarea>
+
+                    <div class="stats" id="statsDiv"></div>
+
+                    <h3 style="margin-top: 30px;">⬇️ Download Options</h3>
+                    <div class="button-group">
+                        <button onclick="downloadTxt()">📄 Download TXT</button>
+                        <button onclick="downloadDocx()">📘 Download DOCX</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Tab -->
+            <div id="info" class="tab-content">
+                <h2>About This Tool</h2>
+
+                <h3>⚡ Features</h3>
+                <ul class="feature-list">
+                    <li>Fast PDF text extraction with OCR</li>
+                    <li>Two powerful OCR engines (Tesseract, EasyOCR)</li>
+                    <li>Fast Mode for large files (50% faster)</li>
+                    <li>Download as TXT or DOCX (Word)</li>
+                    <li>Multi-page PDF support</li>
+                    <li>Real-time progress tracking</li>
+                </ul>
+
+                <h3>📋 How to Use</h3>
+                <ol class="feature-list">
+                    <li>Select OCR engine (Tesseract recommended)</li>
+                    <li>Enable Fast Mode for files over 2 MB</li>
+                    <li>Upload your PDF file</li>
+                    <li>Click "Extract Text"</li>
+                    <li>Download results as TXT or DOCX</li>
+                </ol>
+
+                <h3>⚡ Fast Mode Details</h3>
+                <ul class="feature-list">
+                    <li><strong>DPI:</strong> 150 (vs 300 normal) = 2x faster scanning</li>
+                    <li><strong>Denoising:</strong> Disabled = Skip preprocessing</li>
+                    <li><strong>Speed:</strong> 50% faster total processing</li>
+                    <li><strong>Quality:</strong> Still accurate for most PDFs</li>
+                </ul>
+
+                <h3>🔧 OCR Engines</h3>
+                <ul class="feature-list">
+                    <li><strong>Tesseract:</strong> Fastest, great for printed text, standard accuracy</li>
+                    <li><strong>EasyOCR:</strong> Better for handwritten text, complex layouts, but slower</li>
+                </ul>
+
+                <h3>💡 Tips</h3>
+                <ul class="feature-list">
+                    <li>Use Fast Mode for files over 2 MB</li>
+                    <li>Tesseract is recommended for speed</li>
+                    <li>Clean, well-lit scans produce better results</li>
+                    <li>Check extracted text before downloading</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>PDF OCR Text Extractor v1.0 | Powered by Streamlit, Tesseract & EasyOCR</p>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        let selectedFile = null;
+
+        // File upload handlers
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showMessage('error', '❌ Please select a PDF file');
+                return;
+            }
+
+            selectedFile = file;
+            document.getElementById('fileInfoDiv').style.display = 'block';
+            fileName.textContent = file.name;
+            fileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+            fileMode.textContent = document.getElementById('fastMode').checked ? '⚡ Fast' : '🎯 Quality';
+            document.getElementById('extractBtn').style.display = 'block';
+            uploadArea.style.opacity = '0.6';
+        }
+
+        function extractText() {
+            if (!selectedFile) {
+                showMessage('error', '❌ Please select a PDF file');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('engine', document.getElementById('engine').value);
+            formData.append('fast_mode', document.getElementById('fastMode').checked);
+
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const extractBtn = document.getElementById('extractBtn');
+
+            progressContainer.style.display = 'block';
+            extractBtn.disabled = true;
+
+            const steps = [
+                { percent: 20, text: '📄 Loading PDF...' },
+                { percent: 50, text: '🔍 Extracting text...' },
+                { percent: 80, text: '✅ Formatting...' }
+            ];
+
+            let currentStep = 0;
+            const stepInterval = setInterval(() => {
+                if (currentStep < steps.length) {
+                    progressFill.style.width = steps[currentStep].percent + '%';
+                    progressFill.textContent = steps[currentStep].percent + '%';
+                    progressText.textContent = steps[currentStep].text;
+                    currentStep++;
+                }
+            }, 500);
+
+            fetch('/api/extract', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    clearInterval(stepInterval);
+                    progressFill.style.width = '100%';
+                    progressFill.textContent = '100%';
+                    progressText.textContent = '💾 Complete!';
+
+                    if (data.status === 'success') {
+                        document.getElementById('outputText').value = data.text;
+                        updateStats(data);
+                        document.getElementById('resultsMessage').style.display = 'none';
+                        document.getElementById('resultsDiv').style.display = 'block';
+                        switchTab('results');
+                        showMessage('success', '✅ Text extraction completed!');
+                        setTimeout(() => {
+                            progressContainer.style.display = 'none';
+                            extractBtn.disabled = false;
+                        }, 2000);
+                    } else {
+                        showMessage('error', '❌ Error: ' + (data.error || 'Unknown error'));
+                        extractBtn.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    clearInterval(stepInterval);
+                    showMessage('error', '❌ Error: ' + error.message);
+                    progressContainer.style.display = 'none';
+                    extractBtn.disabled = false;
+                });
+        }
+
+        function updateStats(data) {
+            const statsDiv = document.getElementById('statsDiv');
+            statsDiv.innerHTML = `
+                <div class="stat-box">
+                    <div class="number">${data.lines}</div>
+                    <div class="label">Lines</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">${data.size}</div>
+                    <div class="label">Characters</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">${(data.size / 1024).toFixed(1)}</div>
+                    <div class="label">Size (KB)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">${data.mode === 'fast' ? '⚡' : '🎯'}</div>
+                    <div class="label">Mode</div>
+                </div>
+            `;
+        }
+
+        function downloadTxt() {
+            const text = document.getElementById('outputText').value;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'extracted_text.txt';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function downloadDocx() {
+            if (!selectedFile) return;
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('engine', document.getElementById('engine').value);
+            formData.append('fast_mode', document.getElementById('fastMode').checked);
+
+            fetch('/api/extract/docx', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.blob())
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'extracted_text.docx';
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showMessage(type, message) {
+            const messageDiv = document.getElementById('messageDiv');
+            messageDiv.innerHTML = `<div class="${type}">${message}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

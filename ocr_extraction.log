@@ -1,0 +1,263 @@
+2026-02-14 16:10:55,605 - pdf_ocr_extractor - WARNING - Tesseract not found in PATH or at configured location. Please install Tesseract OCR or update Config.TESSERACT_CMD
+2026-02-14 16:10:55,611 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 16:10:55,617 - processor - INFO - Processing file: paeds_mcqs.pdf
+2026-02-14 16:10:55,619 - pdf_ocr_extractor - INFO - Starting OCR extraction from PDF: paeds_mcqs.pdf
+2026-02-14 16:10:55,654 - pdf_ocr_extractor - INFO - Converting PDF to images: paeds_mcqs.pdf
+2026-02-14 16:10:55,743 - pdf_ocr_extractor - ERROR - PDF conversion failed: Unable to get page count. Is poppler installed and in PATH?
+2026-02-14 16:10:55,746 - __main__ - ERROR - Detailed error:
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pdf2image\pdf2image.py", line 581, in pdfinfo_from_path
+    proc = Popen(command, env=env, stdout=PIPE, stderr=PIPE)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1036, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1548, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PDF Project\test_extraction.py", line 35, in test_paeds_mcqs
+    result = process_single_file(input_file)
+  File "D:\PDF Project\processor.py", line 243, in process_single_file
+    return processor.process_file(input_file, output_file)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PDF Project\processor.py", line 67, in process_file
+    extracted_text = self.extractor.extract_from_file(input_path)
+  File "D:\PDF Project\pdf_ocr_extractor.py", line 299, in extract_from_file
+    return self.extract_from_pdf(file_path)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\PDF Project\pdf_ocr_extractor.py", line 260, in extract_from_pdf
+    images = self.pdf_converter.pdf_to_images(pdf_path)
+  File "D:\PDF Project\pdf_ocr_extractor.py", line 192, in pdf_to_images
+    images = convert_from_path(
+        pdf_path,
+        dpi=Config.DPI,
+        grayscale=Config.GRAYSCALE
+    )
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pdf2image\pdf2image.py", line 127, in convert_from_path
+    page_count = pdfinfo_from_path(
+                 ~~~~~~~~~~~~~~~~~^
+        pdf_path, userpw, ownerpw, poppler_path=poppler_path
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )["Pages"]
+    ^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pdf2image\pdf2image.py", line 607, in pdfinfo_from_path
+    raise PDFInfoNotInstalledError(
+        "Unable to get page count. Is poppler installed and in PATH?"
+    )
+pdf2image.exceptions.PDFInfoNotInstalledError: Unable to get page count. Is poppler installed and in PATH?
+2026-02-14 16:29:09,122 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 16:29:09,124 - processor - INFO - Processing file: paeds_mcqs.pdf
+2026-02-14 16:29:09,125 - pdf_ocr_extractor - INFO - Starting OCR extraction from PDF: paeds_mcqs.pdf
+2026-02-14 16:29:09,146 - pdf_ocr_extractor - INFO - Converting PDF to images: paeds_mcqs.pdf
+2026-02-14 16:29:09,218 - pdf_ocr_extractor - ERROR - PDF conversion failed: Unable to get page count. Is poppler installed and in PATH?
+2026-02-14 16:29:09,220 - __main__ - ERROR - Detailed error:
+Traceback (most recent call last):
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pdf2image\pdf2image.py", line 581, in pdfinfo_from_path
+    proc = Popen(command, env=env, stdout=PIPE, stderr=PIPE)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1036, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1548, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PDF Project\test_extraction.py", line 94, in test_paeds_mcqs
+    result = process_single_file(input_file)
+  File "D:\PDF Project\processor.py", line 243, in process_single_file
+    return processor.process_file(input_file, output_file)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PDF Project\processor.py", line 67, in process_file
+    extracted_text = self.extractor.extract_from_file(input_path)
+  File "D:\PDF Project\pdf_ocr_extractor.py", line 299, in extract_from_file
+    return self.extract_from_pdf(file_path)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\PDF Project\pdf_ocr_extractor.py", line 260, in extract_from_pdf
+    images = self.pdf_converter.pdf_to_images(pdf_path)
+  File "D:\PDF Project\pdf_ocr_extractor.py", line 192, in pdf_to_images
+    images = convert_from_path(
+        pdf_path,
+        dpi=Config.DPI,
+        grayscale=Config.GRAYSCALE
+    )
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pdf2image\pdf2image.py", line 127, in convert_from_path
+    page_count = pdfinfo_from_path(
+                 ~~~~~~~~~~~~~~~~~^
+        pdf_path, userpw, ownerpw, poppler_path=poppler_path
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )["Pages"]
+    ^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\pdf2image\pdf2image.py", line 607, in pdfinfo_from_path
+    raise PDFInfoNotInstalledError(
+        "Unable to get page count. Is poppler installed and in PATH?"
+    )
+pdf2image.exceptions.PDFInfoNotInstalledError: Unable to get page count. Is poppler installed and in PATH?
+2026-02-14 16:48:19,713 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 16:48:19,714 - processor - INFO - Processing file: paeds_mcqs.pdf
+2026-02-14 16:48:19,715 - pdf_ocr_extractor - INFO - Starting OCR extraction from PDF: paeds_mcqs.pdf
+2026-02-14 16:48:19,729 - pdf_ocr_extractor - INFO - Converting PDF to images: paeds_mcqs.pdf
+2026-02-14 16:48:29,495 - pdf_ocr_extractor - INFO - Converted PDF to 13 images
+2026-02-14 16:48:29,496 - pdf_ocr_extractor - INFO - Extracting text from 13 images
+2026-02-14 16:52:49,224 - pdf_ocr_extractor - INFO - Completed OCR extraction from 13 pages
+2026-02-14 16:52:49,244 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,247 - mcq_detector - INFO - Detected 5 MCQs
+2026-02-14 16:52:49,248 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,250 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 16:52:49,252 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,256 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 16:52:49,259 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,261 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 16:52:49,262 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,264 - mcq_detector - INFO - Detected 5 MCQs
+2026-02-14 16:52:49,266 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,267 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 16:52:49,269 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,272 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 16:52:49,274 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,275 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 16:52:49,276 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,277 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 16:52:49,279 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,280 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 16:52:49,281 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,282 - mcq_detector - INFO - Detected 2 MCQs
+2026-02-14 16:52:49,283 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,285 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 16:52:49,286 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 16:52:49,290 - mcq_detector - INFO - Detected 1 MCQs
+2026-02-14 16:52:49,295 - utils - INFO - Saved extracted text to: D:\PDF Project\output\paeds_mcqs_extracted.txt
+2026-02-14 16:52:49,297 - output_formatter - INFO - Saved extraction result to: D:\PDF Project\output\paeds_mcqs_extracted.txt
+2026-02-14 16:52:49,299 - processor - INFO - Successfully processed: paeds_mcqs.pdf
+2026-02-14 20:11:07,422 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 20:11:07,435 - __main__ - ERROR - Processing error: 'UploadedFile' object has no attribute 'stem'
+Traceback (most recent call last):
+  File "F:\PDF Project\streamlit_app.py", line 124, in <module>
+    output_path = temp_dir / f"{uploaded_file.stem}_extracted.txt"
+                                ^^^^^^^^^^^^^^^^^^
+AttributeError: 'UploadedFile' object has no attribute 'stem'
+2026-02-14 20:14:09,134 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 20:14:09,170 - __main__ - ERROR - Processing error: 'UploadedFile' object has no attribute 'stem'
+Traceback (most recent call last):
+  File "F:\PDF Project\streamlit_app.py", line 124, in <module>
+    output_path = temp_dir / f"{uploaded_file.stem}_extracted.txt"
+                                ^^^^^^^^^^^^^^^^^^
+AttributeError: 'UploadedFile' object has no attribute 'stem'
+2026-02-14 20:18:32,911 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 20:18:32,914 - processor - INFO - Processing file: Ahmar SOP.pdf
+2026-02-14 20:18:32,914 - pdf_ocr_extractor - INFO - Starting OCR extraction from PDF: Ahmar SOP.pdf
+2026-02-14 20:18:32,933 - pdf_ocr_extractor - INFO - Converting PDF to images: Ahmar SOP.pdf
+2026-02-14 20:18:36,215 - pdf_ocr_extractor - INFO - Converted PDF to 1 images
+2026-02-14 20:18:36,234 - pdf_ocr_extractor - INFO - Extracting text from 1 images
+2026-02-14 20:19:38,923 - pdf_ocr_extractor - INFO - Completed OCR extraction from 1 pages
+2026-02-14 20:19:38,925 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:19:38,946 - mcq_detector - INFO - Detected 0 MCQs
+2026-02-14 20:19:38,960 - utils - INFO - Saved extracted text to: C:\Users\PC\AppData\Local\Temp\tmplndch5gd\Ahmar SOP_extracted.txt
+2026-02-14 20:19:38,993 - output_formatter - INFO - Saved extraction result to: C:\Users\PC\AppData\Local\Temp\tmplndch5gd\Ahmar SOP_extracted.txt
+2026-02-14 20:19:39,009 - processor - INFO - Successfully processed: Ahmar SOP.pdf
+2026-02-14 20:21:23,116 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 20:21:23,171 - processor - INFO - Processing file: paeds mcqs.pdf
+2026-02-14 20:21:23,195 - pdf_ocr_extractor - INFO - Starting OCR extraction from PDF: paeds mcqs.pdf
+2026-02-14 20:21:23,224 - pdf_ocr_extractor - INFO - Converting PDF to images: paeds mcqs.pdf
+2026-02-14 20:21:56,704 - pdf_ocr_extractor - INFO - Converted PDF to 13 images
+2026-02-14 20:21:56,743 - pdf_ocr_extractor - INFO - Extracting text from 13 images
+2026-02-14 20:31:09,010 - pdf_ocr_extractor - INFO - Completed OCR extraction from 13 pages
+2026-02-14 20:31:09,207 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:09,322 - mcq_detector - INFO - Detected 5 MCQs
+2026-02-14 20:31:09,487 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:09,687 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:31:09,793 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:09,860 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:31:09,937 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:10,036 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:31:10,167 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:10,288 - mcq_detector - INFO - Detected 5 MCQs
+2026-02-14 20:31:10,338 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:10,425 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:31:10,596 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:10,716 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:31:10,820 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:10,924 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:31:11,011 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:11,098 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:31:11,173 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:11,262 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:31:11,323 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:11,425 - mcq_detector - INFO - Detected 2 MCQs
+2026-02-14 20:31:11,553 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:11,608 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:31:11,683 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:31:11,793 - mcq_detector - INFO - Detected 1 MCQs
+2026-02-14 20:31:11,920 - utils - INFO - Saved extracted text to: C:\Users\PC\AppData\Local\Temp\tmpcygyrqc2\paeds mcqs_extracted.txt
+2026-02-14 20:31:12,058 - output_formatter - INFO - Saved extraction result to: C:\Users\PC\AppData\Local\Temp\tmpcygyrqc2\paeds mcqs_extracted.txt
+2026-02-14 20:31:12,135 - processor - INFO - Successfully processed: paeds mcqs.pdf
+2026-02-14 20:36:42,732 - pdf_ocr_extractor - INFO - Initialized OCR engine: tesseract
+2026-02-14 20:36:42,933 - processor - INFO - Processing file: paeds mcqs.pdf
+2026-02-14 20:36:43,032 - pdf_ocr_extractor - INFO - Starting OCR extraction from PDF: paeds mcqs.pdf
+2026-02-14 20:36:43,381 - pdf_ocr_extractor - INFO - Converting PDF to images: paeds mcqs.pdf
+2026-02-14 20:36:54,606 - pdf_ocr_extractor - INFO - Converted PDF to 13 images
+2026-02-14 20:36:54,608 - pdf_ocr_extractor - INFO - Extracting text from 13 images
+2026-02-14 20:37:25,821 - pdf_ocr_extractor - INFO - Completed OCR extraction from 13 pages
+2026-02-14 20:37:25,900 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:25,904 - mcq_detector - INFO - Detected 5 MCQs
+2026-02-14 20:37:25,946 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:25,999 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:37:26,003 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,014 - mcq_detector - INFO - Detected 6 MCQs
+2026-02-14 20:37:26,050 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,088 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:37:26,095 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,121 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:37:26,138 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,178 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:37:26,215 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,228 - mcq_detector - INFO - Detected 4 MCQs
+2026-02-14 20:37:26,230 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,234 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:37:26,267 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,271 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:37:26,303 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,344 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:37:26,364 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,398 - mcq_detector - INFO - Detected 2 MCQs
+2026-02-14 20:37:26,437 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,451 - mcq_detector - INFO - Detected 3 MCQs
+2026-02-14 20:37:26,489 - mcq_detector - INFO - Starting MCQ detection
+2026-02-14 20:37:26,500 - mcq_detector - INFO - Detected 2 MCQs
+2026-02-14 20:37:27,376 - utils - INFO - Saved extracted text to: C:\Users\PC\AppData\Local\Temp\tmppyoj5k67\paeds mcqs_extracted.txt
+2026-02-14 20:37:27,380 - output_formatter - INFO - Saved extraction result to: C:\Users\PC\AppData\Local\Temp\tmppyoj5k67\paeds mcqs_extracted.txt
+2026-02-14 20:37:27,394 - processor - INFO - Successfully processed: paeds mcqs.pdf
